@@ -127,3 +127,33 @@
     @apply font-sans;
   }
 }
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12px;
+  }
+  /* Hide interactive elements */
+  .print\:hidden,
+  button,
+  input,
+  select {
+    display: none !important;
+  }
+  /* But show static content in input areas — render values as text */
+  [data-print-value] {
+    display: block !important;
+  }
+  /* Remove shadows and borders for cleaner print */
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+  /* Ensure cards don't break across pages */
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+}
